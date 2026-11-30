@@ -1,6 +1,6 @@
 # applejacksolutions.com
 
-Static site for Applejack Solutions. The whole site is `index.html` — no build step.
+Static site for Applejack Solutions. The whole site is `public/index.html` — no build step. Only files in `public/` are published.
 
 ## Workflow
 - `main` is the live site.
@@ -8,4 +8,4 @@ Static site for Applejack Solutions. The whole site is `index.html` — no build
 - Merge to `main` to publish.
 
 ## Hosting
-Cloudflare Pages, connected to this repo. Build command: none. Output directory: `/`.
+Cloudflare Workers (static assets), connected to this repo. Deploy command: `npx wrangler deploy`. Settings live in `wrangler.jsonc`.
