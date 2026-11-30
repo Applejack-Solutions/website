@@ -16,7 +16,6 @@ and the preview workflow are wired. Update it when any of that changes.
 | `public/index.html` | The home page (originally exported from a Claude artifact). Self-contained; only external dependency is Google Fonts (Geist). |
 | `docs/` | Internal notes. Not published. |
 | `docs/dns-backup-2026-11-29.md` | Snapshot of every DNS record *before* we pointed the domain at Cloudflare, plus rollback steps. |
-| `wrangler.jsonc` | **Unused leftover** from a first attempt on Cloudflare Workers. Cloudflare Pages ignores it (build log warns "not valid… skipping"). Safe to delete. |
 
 ## How to make changes
 
