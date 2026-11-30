@@ -395,12 +395,28 @@ html:not(.pinned) .steps, html:not(.pinned) .cue, html:not(.pinned) #dock, html:
 }
 @media (max-width: 640px) {
   .cards.c3, .cards.c4, .kit-grid { grid-template-columns: minmax(0, 1fr); }
+  .plate .kit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* the card itself is drawn at full size and scaled down */
   .ba-row { grid-template-columns: minmax(0, 1fr); }
   .ba-row .to { transform: rotate(90deg); }
 }
 @media (min-width: 900px) and (max-height: 820px) {
   .beat-in { padding-block: 84px 44px; }
   .points { display: none; }
+}
+/* the pinned scene on a phone: the words across the top, the box and its cards in the space below (the script places them) */
+@media (max-width: 899px) {
+  html.pinned .beat-in { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; gap: 0; padding-block: calc(70px + env(safe-area-inset-top, 0px)) 0; }
+  html.pinned .copy { gap: 12px; align-content: start; }
+  html.pinned h1 { font-size: clamp(30px, 8.6vw, 40px); }
+  html.pinned .beat h2 { font-size: clamp(28px, 7.6vw, 36px); }
+  html.pinned .lead { font-size: 15.5px; line-height: 1.45; }
+  html.pinned .eyebrow { font-size: 11px; }
+  html.pinned .points, html.pinned .steps, html.pinned .cue, html.pinned #dock, html.pinned .g3-hint { display: none; }
+  html.pinned .key { gap: 4px; font-size: 13.5px; }
+  html.pinned .btn { padding: 12px 16px; font-size: 14.5px; }
+  html.pinned .b-during .visual { position: static; }
+  html.pinned .rig-wrap { inset: auto 0; }
+  html.pinned .g3 { pointer-events: none; }   /* a swipe over the map scrolls the page; the graph turns on its own */
 }
 </style>
 
@@ -923,7 +939,8 @@ $ make flash
   const lid = $("lid"), wallL = $("wallL"), wallB = $("wallB"), base = $("base"), glow = $("glow"), dots = $("dots"), cue = pin.querySelector(".cue");
   const plates = [...rigWrap.querySelectorAll(".plate")].sort((a, b) => a.dataset.k - b.dataset.k);   // 0 = your product (bottom) ... 3 = your window (top)
   const stepBtns = [...document.querySelectorAll("#steps button")], openBtns = [...document.querySelectorAll("#dock button")];
-  const mq = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+  const mq = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference), (max-width: 899px) and (min-height: 520px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)");
+  const narrowMq = window.matchMedia("(max-width: 899px)"), review = document.querySelector(".review");
   const H = 200, G0 = 46, G1 = 150, K = Math.sin(58 * Math.PI / 180), HOLD = .3, SEG = 1.2, FOOT = 1000, TALL = 494, LAST = beats.length - 1;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = p => p * p * (3 - 2 * p), lerp = (a, b, f) => a + (b - a) * f;
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -931,6 +948,7 @@ $ make flash
   const GROUND = ["#080b16", "#f2f3f6", "#ffffff", "#e4e9f7", "#080b16", "#2447e6"].map(rgb), LIGHT0 = rgb("#e4e7ee");
   let on = false, seg = 0, ticking = false, current = -1, opening = "dark";
   let s = .5, S = 1, sCorner = .3, cornerX = 0, cornerY = 0, faceY = 0;      // sizes and places, measured from the middle of the stack's home
+  let faceS = [1, 1, 1, 1], faceYs = [0, 0, 0, 0], lastW = 0;                 // per card: its size and height when it faces you
   try { const o = localStorage.getItem("applejack/home-open"); if (o === "light" || o === "dark") opening = o; } catch (e) {}
 
   /* each layer section gets a plain copy of its card, shown when the scene is not pinned */
@@ -960,8 +978,8 @@ $ make flash
     const sS = lerp(s, sCorner, present), Xs = lerp(0, cornerX, present), Ys = lerp(K * s * zExt / 2, cornerY, present), home = at(Xs, Ys, sS) + " " + ISO;
     base.style.transform = home; base.style.opacity = (1 - present * .6).toFixed(3);
     plates.forEach((pl, k) => {
-      const {q, g} = st[k], sc = lerp(sS, S, q) * (1 - .1 * g);
-      const X = lerp(Xs, 0, q) - g * .66 * vw, Y = lerp(Ys, faceY, q) - g * .98 * vh, z = k * gap * (1 - q) * sS / sc + 1;
+      const {q, g} = st[k], sc = lerp(sS, faceS[k], q) * (1 - .1 * g);
+      const X = lerp(Xs, 0, q) - g * .66 * vw, Y = lerp(Ys, faceYs[k], q) - g * .98 * vh, z = k * gap * (1 - q) * sS / sc + 1;
       pl.style.transform = `${at(X, Y, sc)} rotateX(${(58 * (1 - q)).toFixed(2)}deg) rotateZ(${(-38 * (1 - q) - 10 * g).toFixed(2)}deg) translateZ(${z.toFixed(1)}px)`;
       if (tabs[k]) tabs[k].style.opacity = (1 - q).toFixed(3);
       const o = shown * (1 - Math.pow(g, 1.7)); pl.style.opacity = o.toFixed(3); pl.style.visibility = o ? "visible" : "hidden";
@@ -992,19 +1010,31 @@ $ make flash
   }
   function update() { ticking = false; if (on) draw(clamp(-stage.getBoundingClientRect().top, 0, seg * LAST) / seg); }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  function setup() {
+  function setup(soft) {
+    lastW = window.innerWidth;
     on = mq.matches; root.classList.toggle("pinned", on); root.dataset.open = opening;
     openBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.o === opening)));
     [...copies, cue, glow, dots, pin, rigWrap, ...beats].forEach(e => { e.style.cssText = ""; });
     current = -1; fitPlates();
     if (on) {
-      const vw = pin.clientWidth, vh = pin.clientHeight, pr = pin.getBoundingClientRect(), rr = rigWrap.getBoundingClientRect();
-      const ox = rr.left - pr.left + rr.width / 2, oy = rr.top - pr.top + rr.height / 2;
-      seg = vh * SEG;
-      s = Math.min(rr.width / FOOT, vh * .64 / (TALL + K * 3 * G1), .9);
-      S = Math.min(rr.width / 800, vh * .72 / 560, 1.15); faceY = vh * .53 - oy;
-      sCorner = Math.min(vw * .27, 350) / 800 * .7; cornerX = vw * .88 - ox; cornerY = vh * .83 - oy;
-      stage.style.height = (seg * LAST + vh * 1.3) + "px";
+      const vw = pin.clientWidth, vh = pin.clientHeight, pr = pin.getBoundingClientRect(), narrow = narrowMq.matches;
+      /* on a phone the words sit at the top of each screen, so the box gets the space under the opening words */
+      const copyEnd = k => copies[k].offsetTop + copies[k].offsetHeight, floor = Math.min(vh, review.getBoundingClientRect().top - pr.top) - 10;
+      if (narrow) { const top = Math.max(copyEnd(0), copyEnd(1)) + 14; rigWrap.style.top = top + "px"; rigWrap.style.height = Math.max(120, floor - top) + "px"; }
+      const rr = rigWrap.getBoundingClientRect(), ox = rr.left - pr.left + rr.width / 2, oy = rr.top - pr.top + rr.height / 2;
+      if (!soft || !seg) { seg = vh * SEG; stage.style.height = (seg * LAST + vh * 1.3) + "px"; }
+      if (narrow) {
+        s = Math.min(rr.width / FOOT, rr.height * .95 / (TALL + K * 3 * G1), .9);
+        /* each card faces you in the space left under its own words */
+        plates.forEach((pl, k) => { const top = copyEnd(LAST - k) + 14, room = Math.max(100, floor - top); faceS[k] = Math.min((vw - 28) / 800, room / 560); faceYs[k] = top + room / 2 - oy; });
+        S = faceS[1];
+        sCorner = .09; cornerX = vw - 58 - ox; cornerY = floor - 34 - oy;
+      } else {
+        s = Math.min(rr.width / FOOT, vh * .64 / (TALL + K * 3 * G1), .9);
+        S = Math.min(rr.width / 800, vh * .72 / 560, 1.15); faceY = vh * .53 - oy;
+        faceS = faceS.map(() => S); faceYs = faceYs.map(() => faceY);
+        sCorner = Math.min(vw * .27, 350) / 800 * .7; cornerX = vw * .88 - ox; cornerY = vh * .83 - oy;
+      }
       size3(); update();
     } else {
       stage.style.height = "";
@@ -1019,14 +1049,15 @@ $ make flash
     else beats[i].scrollIntoView({behavior: "smooth", block: "start"});
   }
   window.addEventListener("scroll", () => { if (on) request(); }, {passive: true});
-  window.addEventListener("resize", setup);
-  if (mq.addEventListener) mq.addEventListener("change", setup);
+  /* a phone's address bar showing or hiding changes only the height: re-place things, but keep the scroll length so nothing jumps */
+  window.addEventListener("resize", () => setup(on && narrowMq.matches && window.innerWidth === lastW && mq.matches));
+  if (mq.addEventListener) mq.addEventListener("change", () => setup());
   stepBtns.forEach(b => b.addEventListener("click", () => goTo(+b.dataset.i)));
   document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); goTo(+b.dataset.go); }));
   $("openBtn").addEventListener("click", () => goTo(1));
   openBtns.forEach(b => b.addEventListener("click", () => { opening = b.dataset.o; try { localStorage.setItem("applejack/home-open", opening); } catch (e) {} setup(); }));
   setup();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setup());
 })();
 </script>
 
