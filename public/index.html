@@ -71,13 +71,18 @@ h1 { font-size: clamp(40px, min(5.2vw, 9vh), 82px); }
   background: #0d0f17; color: #f1f2f6; border: 1px solid #2a2e3d; border-radius: 999px; padding: 6px 6px 6px 14px;
   box-shadow: 0 10px 34px rgba(4, 8, 30, .28); font-size: 13.5px; white-space: nowrap;
 }
-.bar .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; letter-spacing: -0.01em; margin-right: 10px; color: #f1f2f6; text-decoration: none; }
+.bar .brand { display: flex; align-items: center; gap: 9px; margin-right: 10px; color: #f1f2f6; text-decoration: none; }
+.bar .brand .rule { width: 1px; height: 24px; background: #3a4058; }
+.bar .brand .lock { display: grid; gap: 3px; line-height: 1; }
+.bar .brand .lock b { font: 700 17px/1 var(--display); letter-spacing: -0.05em; color: #f1f2f6; }
+.bar .brand .lock i { font-style: normal; color: #5fd09a; }
+.bar .brand .lock small { font: 500 7.5px/1 var(--mono); letter-spacing: .38em; text-transform: uppercase; color: #a9aec0; }
 .bar .links { display: flex; gap: 2px; }
 .bar .links a { font: 500 13px var(--display); color: #a9aec0; text-decoration: none; border-radius: 999px; padding: 7px 11px; }
 .bar .links a:hover { color: #ffffff; }
 .bar .go { font: 600 13px var(--display); text-decoration: none; background: var(--blue); color: #ffffff; border-radius: 999px; padding: 8px 13px; margin-left: 6px; }
 @media (max-width: 860px) { .bar .links { display: none; } }
-@media (max-width: 460px) { .bar .brand span { display: none; } }
+@media (max-width: 379px) { .bar .brand .rule, .bar .brand .lock { display: none; } }
 .review { max-width: calc(100vw - 24px); position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tag { font: 11px var(--mono); color: #c9cde0; background: #0d0f17; border: 1px solid #2a2e3d; border-radius: 8px; padding: 5px 9px; }
 .dock { display: flex; align-items: center; gap: 5px; background: #0d0f17; border: 1px solid #2a2e3d; border-radius: 12px; padding: 6px 8px; font: 12px var(--mono); color: #8d93a8; }
@@ -423,7 +428,8 @@ html:not(.pinned) .steps, html:not(.pinned) .cue, html:not(.pinned) #dock, html:
 <nav class="bar" aria-label="Main">
   <a class="brand" href="#stage" aria-label="Applejack Solutions, back to top">
     <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2f5bff"/><g transform="translate(10.4 6.2) scale(0.72)" stroke-linejoin="round"><polygon points="12,40 32,30 28,11 8,21" fill="#1d3bc4" stroke="#fff" stroke-width="2.6"/><polygon points="12,40 32,50 32,62 12,52" fill="#fff"/><polygon points="32,50 52,40 52,52 32,62" fill="#c9d3f2"/><polygon points="12,40 32,30 52,40 32,50" fill="#0a0c12"/><polygon points="21,31 34,24.5 47,31 34,37.5" fill="#0a0c12" stroke="#fff" stroke-width="2.6"/><polygon points="23,21 36,14.5 49,21 36,27.5" fill="#5fd09a" stroke="#fff" stroke-width="2.6"/></g></svg>
-    <span>Applejack Solutions</span>
+    <span class="rule" aria-hidden="true"></span>
+    <span class="lock" aria-hidden="true"><b>applejack<i>.</i></b><small>Solutions</small></span>
   </a>
   <span class="links">
     <a href="#during" data-go="1">How we work</a>
