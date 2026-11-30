@@ -1,0 +1,1033 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Applejack Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one pinned scene (a black box opens into a stack of four layers, then each layer rises out and faces you),
+   followed by ordinary Studio sections: what changed, the return, evidence, comparison, ways in, contact. */
+:root {
+  color-scheme: light;
+  --ink: #0a0c12;
+  --ink-2: #3b4250;
+  --muted: #667082;
+  --paper: #f2f3f6;
+  --card: #ffffff;
+  --rule: #e2e5ea;
+  --rule-2: #c9cfd8;
+  --blue: #2f5bff;
+  --blue-deep: #2447e6;
+  --blue-soft: #e9eeff;
+  --night: #080b16;
+  --pass: #0f8a5f;
+  --pass-soft: #dcf4ea;
+  --warn: #b97a0a;
+  --warn-soft: #fff4e0;
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 12px 32px rgba(16, 24, 40, .07);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font: 17px/1.55 var(--display); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+
+/* ---------- grounds: each beat and each layer card sets its own ground and ink ---------- */
+.tone-dark, .s-map { --bg: #080b16; --fg: #eef1f8; --fg2: #b4bdd2; --mut: #8490aa; --ln: #222b45; --acc: #7d9bff; }
+.tone-light, .s-cover { --bg: #f2f3f6; --fg: #0a0c12; --fg2: #3b4250; --mut: #667082; --ln: #dfe3ea; --acc: #2f5bff; }
+.tone-blue, .s-product { --bg: #2447e6; --fg: #ffffff; --fg2: #dfe6ff; --mut: #b9c6ff; --ln: #5670ee; --acc: #ffffff; }
+.s-window { --bg: #ffffff; --fg: #0a0c12; --fg2: #3b4250; --mut: #667082; --ln: #e2e5ea; --acc: #2f5bff; }
+.s-exec { --bg: #e4e9f7; --fg: #0a0c12; --fg2: #2f3748; --mut: #5a6478; --ln: #cbd3e8; --acc: #2447e6; }
+html[data-open="light"] .b-before { --bg: #e4e7ee; --fg: #0a0c12; --fg2: #3b4250; --mut: #667082; --ln: #cfd4de; --acc: #2f5bff; }
+
+/* ---------- shared type ---------- */
+.eyebrow b { font-weight: 600; color: var(--bg); background: var(--acc); border-radius: 6px; padding: 3px 7px; letter-spacing: .06em; }
+.points { display: grid; gap: 9px; }
+.points li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; color: var(--fg2); font-size: 15.5px; }
+.points li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); margin-top: .55em; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--acc, var(--blue)); display: flex; align-items: center; gap: 10px; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(40px, min(5.2vw, 9vh), 82px); }
+.beat h2 { font-size: clamp(38px, min(5vw, 8.6vh), 78px); }
+.lead { font-size: clamp(17px, 1.4vw, 20px); color: var(--fg2, var(--ink-2)); max-width: 46ch; }
+.note { font: 12.5px var(--mono); color: var(--mut, var(--muted)); }
+.btn { display: inline-flex; align-items: center; gap: 8px; width: fit-content; text-decoration: none; font: 600 15px/1 var(--display); padding: 14px 20px; border-radius: 999px; background: var(--blue); color: #ffffff; border: 0; cursor: pointer; }
+.btn:hover { background: var(--blue-deep); }
+.btn.quiet { background: transparent; color: var(--fg, var(--ink)); box-shadow: inset 0 0 0 1px var(--ln, var(--rule-2)); }
+.btn.quiet:hover { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fg, var(--ink)); }
+.s-product .copy .btn { background: #ffffff; color: #2447e6; }
+.s-product .copy .btn:hover { background: #e6ecff; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- floating bar ---------- */
+.bar {
+  position: fixed; z-index: 40; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 16px); box-sizing: border-box;
+  background: #0d0f17; color: #f1f2f6; border: 1px solid #2a2e3d; border-radius: 999px; padding: 6px 6px 6px 14px;
+  box-shadow: 0 10px 34px rgba(4, 8, 30, .28); font-size: 13.5px; white-space: nowrap;
+}
+.bar .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; letter-spacing: -0.01em; margin-right: 10px; color: #f1f2f6; text-decoration: none; }
+.bar .links { display: flex; gap: 2px; }
+.bar .links a { font: 500 13px var(--display); color: #a9aec0; text-decoration: none; border-radius: 999px; padding: 7px 11px; }
+.bar .links a:hover { color: #ffffff; }
+.bar .go { font: 600 13px var(--display); text-decoration: none; background: var(--blue); color: #ffffff; border-radius: 999px; padding: 8px 13px; margin-left: 6px; }
+@media (max-width: 860px) { .bar .links { display: none; } }
+@media (max-width: 460px) { .bar .brand span { display: none; } }
+.review { max-width: calc(100vw - 24px); position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tag { font: 11px var(--mono); color: #c9cde0; background: #0d0f17; border: 1px solid #2a2e3d; border-radius: 8px; padding: 5px 9px; }
+.dock { display: flex; align-items: center; gap: 5px; background: #0d0f17; border: 1px solid #2a2e3d; border-radius: 12px; padding: 6px 8px; font: 12px var(--mono); color: #8d93a8; }
+.dock button { font: inherit; color: #d8dbe6; background: transparent; border: 1px solid #343a4d; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.dock button[aria-pressed="true"] { background: #f1f2f6; color: #0d0f17; border-color: #f1f2f6; }
+
+/* ---------- the scene ---------- */
+.beat { position: relative; color: var(--fg); overflow: hidden; }
+.beat-in {
+  max-width: 1280px; margin: 0 auto; box-sizing: border-box; height: 100%;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-block: 104px 64px;
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 64px); align-items: center;
+  position: relative; z-index: 1;
+}
+.copy { display: grid; gap: 20px; min-width: 0; align-content: center; }
+.visual { min-width: 0; display: grid; }
+.key { display: grid; gap: 8px; font-size: 14.5px; color: var(--fg2); }
+.key li { display: grid; grid-template-columns: 28px 16px minmax(0, 1fr); gap: 8px; align-items: center; }
+.key i { font: 500 12px var(--mono); font-style: normal; color: var(--mut); }
+.key u { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(10, 16, 50, .25); background: var(--c); }
+.key b { font-weight: 600; color: var(--fg); }
+.more { font: 600 17px var(--display); color: var(--acc); text-decoration: none; width: fit-content; background: none; border: 0; padding: 0; cursor: pointer; }
+.more:hover { text-decoration: underline; }
+
+/* pinned: every beat fills the screen, the script moves between them */
+html.pinned .pin { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--night); }
+html.pinned .beat { position: absolute; inset: 0; overflow: visible; }
+html.pinned .copy { will-change: transform, opacity; }
+html.pinned .flat-box, html.pinned .flow-vis { display: none; }
+html.pinned .b-during .visual { align-self: stretch; position: relative; }
+html.pinned .rig-wrap { position: absolute; inset: 0; }
+/* in normal flow: ordinary sections, each on its own ground */
+html:not(.pinned) .beat { background: var(--bg); }
+html:not(.pinned) .rig-wrap { position: relative; }
+html:not(.pinned) .steps, html:not(.pinned) .cue, html:not(.pinned) #dock, html:not(.pinned) .g3-wrap, html:not(.pinned) .grid-dots, html:not(.pinned) .glow { display: none; }
+
+.grid-dots { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, #cdd3df 1px, transparent 0); background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 60% 70% at 70% 50%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 60% 70% at 70% 50%, #000 20%, transparent 75%); }
+.cue { position: absolute; z-index: 3; left: 0; right: 0; bottom: 20px; text-align: center; font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8490aa; pointer-events: none; }
+.steps { position: absolute; z-index: 5; right: max(14px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+.steps button { width: 10px; height: 10px; padding: 0; border-radius: 50%; background: rgba(141, 147, 168, .75); border: 1px solid rgba(255, 255, 255, .7); cursor: pointer; }
+.steps button[aria-current="true"] { background: #0d0f17; box-shadow: 0 0 0 2px #ffffff; }
+
+/* ---------- the rig: a box drawn in three dimensions, holding the four layer cards. The script places every piece. ---------- */
+.glow { position: absolute; left: 50%; top: 50%; width: 130%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.2); border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95) 0%, rgba(214, 224, 255, .6) 30%, transparent 62%); }
+.rig { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.rig > * { position: absolute; left: 0; top: 0; box-sizing: border-box; will-change: transform, opacity; }
+.base, .plate, .lid { margin: -280px 0 0 -400px; }
+.base { width: 800px; height: 560px; border-radius: 30px; background: rgba(47, 91, 255, .22); box-shadow: 0 0 150px 50px rgba(47, 91, 255, .38); }
+.plate { width: 800px; height: 560px; overflow: hidden; background: var(--bg); color: var(--fg); border-radius: 30px; border: 1px solid rgba(10, 16, 50, .14); box-shadow: -18px 18px 44px rgba(10, 16, 50, .2); }
+.plate-in { position: absolute; left: 50%; top: 45%; width: 720px; transform: translate(-50%, -50%) scale(var(--fit, 1)); }
+.plate-tab { position: absolute; left: 22px; bottom: 18px; display: flex; gap: 12px; align-items: center; font: 600 20px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 10px 16px; border-radius: 12px; background: var(--fg); color: var(--bg); }
+.plate-tab i { font-style: normal; opacity: .6; }
+.lid { width: 800px; height: 560px; border-radius: 30px; background: linear-gradient(135deg, #1a2036 0%, #0e1222 60%); border: 1.5px solid #3b4a7a; color: #dfe6ff; padding: 34px 38px; display: grid; align-content: space-between; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+.lid .cap { display: flex; justify-content: space-between; font: 500 17px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8490aa; }
+.lid ul { display: grid; gap: 4px; font: 650 50px/1.08 var(--display); letter-spacing: -0.03em; color: rgba(223, 230, 255, .2); filter: blur(1.6px); }
+.lid .name { display: flex; justify-content: space-between; align-items: end; font: 650 30px/1 var(--display); letter-spacing: -0.02em; }
+.lid .name small { font: 500 17px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #ff8a7a; }
+.wall { background: linear-gradient(#0d1120, #05070d); border: 1.5px solid #2a3558; border-radius: 4px; transform-origin: 0 0; }
+.wall-b { width: 800px; height: 200px; }
+.wall-l { width: 200px; height: 560px; background: linear-gradient(90deg, #070a13, #10152a); }
+
+/* fallback picture of the box, used when the scene is not pinned */
+.flat-box { background: linear-gradient(135deg, #1a2036 0%, #0e1222 60%); border: 1.5px solid #3b4a7a; border-radius: 22px; padding: 22px 24px; display: grid; gap: 18px; color: #dfe6ff; max-width: 520px; }
+.flat-box .cap { display: flex; justify-content: space-between; gap: 12px; font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8490aa; }
+.flat-box ul { display: grid; gap: 2px; font: 650 30px/1.1 var(--display); letter-spacing: -0.03em; color: rgba(223, 230, 255, .2); filter: blur(1.2px); }
+.flat-box .name { display: flex; justify-content: space-between; align-items: end; gap: 12px; font: 650 20px/1 var(--display); }
+.flat-box .name small { font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #ff8a7a; }
+
+/* ---------- what is on each layer card ---------- */
+.plate.s-window { border-radius: 16px; background: #ffffff; }
+.browser { width: 800px; height: 560px; background: #ffffff; display: grid; grid-template-rows: 40px 520px; font-family: var(--display); color: #0a0c12; }
+.br-bar { display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #eceef3; border-bottom: 1px solid #d9dde6; }
+.br-dots { display: flex; gap: 6px; }
+.br-dots i { width: 11px; height: 11px; border-radius: 50%; background: #c9cfd8; }
+.br-nav { display: flex; gap: 10px; color: #8a93a3; font: 500 17px/1 var(--display); }
+.br-url { flex: 1; display: flex; align-items: center; gap: 7px; height: 26px; border-radius: 8px; background: #ffffff; border: 1px solid #dfe3ea; padding: 0 10px; font: 12px var(--display); color: #667082; min-width: 0; white-space: nowrap; overflow: hidden; }
+.br-url svg { width: 11px; height: 11px; flex: none; fill: none; stroke: #667082; stroke-width: 1.6; }
+.br-url b { font-weight: 500; color: #0a0c12; }
+.br-screen { overflow: hidden; position: relative; }
+.br-page { position: absolute; left: 0; top: 0; width: 1040px; height: 676px; transform: scale(.76923); transform-origin: 0 0; display: grid; grid-template-columns: 196px minmax(0, 1fr); grid-template-rows: 50px minmax(0, 1fr); background: #f6f7fa; font-size: 13px; line-height: 1.4; }
+.pg-side { grid-row: 1 / -1; background: #ffffff; border-right: 1px solid #e6e9ef; padding: 14px 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; }
+.pg-brand { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; letter-spacing: -0.01em; }
+.pg-proj { border: 1px solid #e6e9ef; border-radius: 9px; padding: 7px 9px; display: grid; gap: 1px; }
+.pg-proj small, .pg-lab { font: 500 9.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8a93a3; }
+.pg-proj b { font-weight: 600; display: flex; justify-content: space-between; }
+.pg-nav { display: grid; gap: 2px; align-content: start; }
+.pg-nav li { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 8px; color: #3b4250; font-weight: 500; }
+.pg-nav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pg-nav em { margin-left: auto; font: 600 10px var(--mono); font-style: normal; background: #2f5bff; color: #ffffff; border-radius: 999px; padding: 1px 6px; }
+.pg-nav li.on { background: #eef1ff; color: #2447e6; }
+.pg-me { display: flex; align-items: center; gap: 9px; border-top: 1px solid #e6e9ef; padding-top: 12px; }
+.pg-me span { display: grid; line-height: 1.25; }
+.pg-me small { color: #667082; font-size: 11.5px; }
+.pg-av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 10px var(--mono); color: #ffffff; background: #0a0c12; border: 2px solid #ffffff; flex: none; }
+.pg-av.b { background: #2447e6; } .pg-av.g { background: #0f8a5f; }
+.pg-top { display: flex; align-items: center; gap: 14px; padding: 0 18px; background: #ffffff; border-bottom: 1px solid #e6e9ef; }
+.pg-crumb { color: #667082; }
+.pg-crumb b { color: #0a0c12; font-weight: 600; }
+.pg-search { margin-left: auto; width: 210px; height: 30px; border-radius: 8px; background: #f3f4f7; border: 1px solid #e6e9ef; display: flex; align-items: center; padding: 0 10px; color: #8a93a3; }
+.pg-live { font: 500 11px var(--mono); color: #0f8a5f; display: flex; align-items: center; gap: 6px; background: #e3f6ee; border-radius: 999px; padding: 4px 9px; }
+.pg-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0f8a5f; }
+@media (prefers-reduced-motion: no-preference) { .pg-live::before { animation: beat 1.8s ease-in-out infinite; } }
+@keyframes beat { 50% { opacity: .25; } }
+.pg-avs { display: flex; }
+.pg-avs .pg-av + .pg-av { margin-left: -8px; }
+.pg-main { display: grid; padding: 16px 18px; gap: 12px; min-height: 0; overflow: hidden; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.pg-btn { font: 600 12.5px var(--display); padding: 7px 13px; border-radius: 8px; background: #2f5bff; color: #ffffff; width: fit-content; }
+.pg-btn.ghost { background: #ffffff; color: #0a0c12; border: 1px solid #d6dbe4; }
+.pg-pill { font: 500 10.5px var(--mono); letter-spacing: .04em; border-radius: 999px; padding: 3px 8px; white-space: nowrap; width: fit-content; }
+.pg-pill.ok { background: #e3f6ee; color: #0b7550; } .pg-pill.test { background: #e7ecff; color: #2447e6; } .pg-pill.rev { background: #fff4e0; color: #96620a; } .pg-pill.bad { background: #fdecea; color: #b3261e; } .pg-pill.idle { background: #eef0f4; color: #667082; }
+.pg-card { background: #ffffff; border: 1px solid #e6e9ef; border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pg-card h4 { font: 600 13.5px var(--display); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.pg-cols { display: grid; gap: 12px; min-height: 0; }
+.pg-rows { display: grid; }
+.pg-rows li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #eef0f4; }
+.pg-rows li:first-child { border-top: 0; padding-top: 0; }
+.pg-rows .id { font: 600 11px var(--mono); color: #2447e6; flex: none; }
+.pg-rows span { min-width: 0; }
+.pg-rows .end { margin-left: auto; flex: none; }
+.deep svg { width: 100%; height: auto; display: block; }
+.pg-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pg-steps li { background: #ffffff; border: 1px solid #e6e9ef; border-radius: 9px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; color: #667082; font-weight: 500; }
+.pg-steps li.done { color: #0a0c12; } .pg-steps li.done small { color: #0f8a5f; }
+.pg-steps li.now { background: #2447e6; border-color: #2447e6; color: #ffffff; }
+.pg-steps small { font: 10px var(--mono); }
+.pg-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pg-kpis .pg-card { gap: 2px; padding: 12px 14px; }
+.pg-kpis b { font: 650 26px/1.1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pg-kpis b i { font-style: normal; font-size: 14px; color: #8a93a3; font-weight: 500; letter-spacing: 0; }
+.pg-kpis span { color: #667082; font-size: 12px; }
+.pg-kpis .hot { border-color: #cfd9ff; background: #f3f6ff; }
+.pg-chart text { font: 500 9.5px var(--mono); fill: #8a93a3; }
+.pg-parts { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.pg-parts li { display: grid; gap: 5px; font-size: 11.5px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-bar { height: 5px; border-radius: 999px; background: #e9ecf2; overflow: hidden; }
+.pg-bar i { display: block; height: 100%; border-radius: 999px; background: var(--c, #0f8a5f); }
+.pg-chart { width: 100%; height: auto; display: block; }
+
+/* the same browser, scaled to fit, where the scene is not pinned */
+.flow-vis.fb { position: relative; aspect-ratio: 800 / 560; width: 100%; overflow: hidden; border-radius: 12px; border: 1px solid #dfe3ea; box-shadow: 0 2px 4px rgba(16, 24, 40, .05), 0 24px 60px rgba(16, 24, 40, .12); }
+.flow-vis.fb > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--bs, .5)); }
+
+/* ---------- layer 2: the system model as text and diagram, inside the same web app as layer 1 ---------- */
+.plate.s-exec { border-radius: 16px; background: #ffffff; }
+.pg-main.pg-model { grid-template-rows: auto minmax(0, 1fr); padding: 14px 18px; gap: 10px; }
+.pg-h { display: flex; align-items: center; gap: 12px; }
+.pg-h h3 { font: 650 19px/1.2 var(--display); letter-spacing: -0.02em; }
+.pg-h .end { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.pg-chip { font-style: normal; padding: 4px 10px; border-radius: 999px; border: 1px solid #e0e4eb; background: #ffffff; color: #3b4250; font-size: 12px; }
+.pg-chip.on { background: #0a0c12; border-color: #0a0c12; color: #ffffff; }
+.pg-sheet { padding: 0; overflow: hidden; }
+.pg-sheet svg { width: 100%; height: auto; display: block; }
+.u { font: 10.5px Arial, Helvetica, sans-serif; fill: #111111; }
+.u.b { font-weight: 700; font-size: 11px; }
+.u.s { font-size: 9.5px; }
+.u.m { font: 9.5px var(--mono); fill: #1f2937; }
+.u.ln { fill: #9aa3b2; }
+.u .k { fill: #0b57d0; font-weight: 600; }
+.u-line { fill: none; stroke: #222222; stroke-width: 1; }
+.u-dash { fill: none; stroke: #222222; stroke-width: 1; stroke-dasharray: 5 3; }
+.f-code { fill: #f6f7fa; stroke: #e6e9ef; }
+.f-v2 { fill: #ffffff; stroke: #1f2937; stroke-width: 1.1; }
+
+/* ---------- layer 3: the map as a 3D graph you can turn, with a still picture underneath ---------- */
+.mapviews svg { width: 100%; height: auto; display: block; }
+.k-lab { font: 500 10.5px var(--mono); fill: #b4bdd2; }
+.k-title { font: 650 15px var(--display); letter-spacing: -0.01em; fill: #eef1f8; }
+.k-link { fill: none; stroke: #2f3b63; stroke-width: 1.2; }
+.g3-wrap { position: absolute; inset: 0; z-index: 2; background: #080b16; }
+.g3 { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; pointer-events: auto; font-family: var(--display); cursor: grab; }
+.g3 canvas { display: block; outline: none; }
+.g3-lab { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g3-lab span { position: absolute; left: 0; top: 0; white-space: nowrap; font: 500 12px var(--mono); color: #dfe6ff; text-shadow: 0 0 6px #080b16, 0 0 2px #080b16; }
+.g3-lab span.e { font-size: 10.5px; color: #ffd166; }
+.g3-lab span.sel { color: #ffffff; font-weight: 600; }
+.g3-title { position: absolute; left: 18px; top: 14px; font: 650 16px/1.2 var(--display); letter-spacing: -0.01em; color: #eef1f8; pointer-events: none; }
+.g3-hint { position: absolute; right: 16px; top: 16px; font: 11px var(--mono); color: #8490aa; pointer-events: none; }
+.g3-cap { position: absolute; left: 16px; bottom: 14px; max-width: 44%; background: rgba(15, 20, 36, .9); border: 1px solid #222b45; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: #b4bdd2; display: grid; gap: 3px; pointer-events: none; }
+.g3-cap b { color: #eef1f8; font-size: 14.5px; }
+.g3-cap i { font: 11px var(--mono); font-style: normal; color: #ffd166; }
+.g3-cap button { pointer-events: auto; cursor: pointer; justify-self: start; margin-top: 5px; font: 500 11px var(--mono); color: #dfe6ff; background: transparent; border: 1px solid #3b4a7a; border-radius: 999px; padding: 4px 10px; }
+.g3-cap button:hover { border-color: #7d9bff; }
+
+/* ---------- layer 4: what is handed over, six cards each with a small preview ---------- */
+.kit-pv .got { padding: 12px; gap: 6px; }
+.kit-pv .got p { font-size: 12.5px; }
+.pv { height: 62px; border-radius: 10px; background: #f3f5fb; overflow: hidden; display: grid; align-items: center; }
+.pv svg { width: 100%; height: 100%; display: block; }
+.pv pre { margin: 0; padding: 7px 10px; font: 9.5px/1.35 var(--mono); color: #2f3748; }
+.pv pre i { font-style: normal; color: #0b7550; }
+.pv pre.term { background: #0d0f17; color: #dfe6ff; height: 100%; box-sizing: border-box; }
+.pv pre.term i { color: #5fd09a; }
+.pv .up { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; align-items: center; padding: 0 12px; }
+.pv .up span { font: 500 10.5px var(--mono); color: #0b7550; display: flex; gap: 6px; align-items: center; }
+.pv .up span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0f8a5f; }
+.pv .up b { font-size: 15px; justify-self: end; }
+.pv .up svg { grid-column: 1 / -1; height: 22px; }
+.pv .sg { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.pv .sg svg { width: 30px; height: 30px; flex: none; }
+.pv .sg svg * { fill: none; stroke: #0f8a5f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pv .sg span { display: grid; line-height: 1.3; }
+.pv .sg b { font-size: 13.5px; font-weight: 650; }
+.pv .sg small { font: 10px var(--mono); color: #0b7550; text-transform: none; letter-spacing: 0; display: block; white-space: nowrap; }
+.pv .sg small::before { display: none; }
+
+.kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.got { background: #ffffff; color: #0a0c12; border-radius: 18px; padding: 16px; display: grid; gap: 8px; align-content: start; box-shadow: 0 16px 40px rgba(6, 14, 70, .28); min-width: 0; }
+.got > svg { width: 34px; height: 34px; }
+.got > svg * { fill: none; stroke: #2447e6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.got b { font-weight: 650; font-size: 16px; letter-spacing: -0.01em; }
+.got p { font-size: 13.5px; color: #3b4250; line-height: 1.45; }
+.got small { font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #0f8a5f; display: flex; align-items: center; gap: 6px; }
+.got small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #0f8a5f; }
+/* ---------- ordinary sections ---------- */
+.band { background: var(--paper); scroll-margin-top: 72px; }
+.band.white { background: #ffffff; }
+.wrap { max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); padding-block: clamp(64px, 8vw, 112px); display: grid; gap: clamp(28px, 3.4vw, 44px); }
+.head { display: grid; gap: 16px; max-width: 760px; }
+.band h2 { font-size: clamp(30px, 3.9vw, 54px); }
+.band .lead { max-width: 62ch; }
+.band h3 { font: 650 19px/1.25 var(--display); letter-spacing: -0.015em; }
+.pull { font: 600 clamp(20px, 2.2vw, 28px)/1.25 var(--display); letter-spacing: -0.02em; max-width: 30ch; border-left: 3px solid var(--blue); padding-left: 18px; }
+.cards { display: grid; gap: 16px; }
+.cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.band.white .card { background: var(--paper); box-shadow: none; }
+.card p { color: var(--ink-2); font-size: 15.5px; }
+
+/* before and after */
+.ba { display: grid; gap: 10px; }
+.ba-row { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.ba-row > div { border-radius: 14px; padding: 16px 18px; font-size: 16px; display: grid; gap: 4px; align-content: center; min-width: 0; }
+.ba-row small { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.ba-row .was { background: #e7e9ee; color: var(--ink-2); }
+.ba-row .was small { color: var(--muted); }
+.ba-row .now { background: var(--card); box-shadow: var(--shadow); font-weight: 550; }
+.ba-row .now small { color: var(--blue); }
+.ba-row .to { align-self: center; justify-self: center; color: var(--blue); font-weight: 700; }
+.ba-row.new .now { box-shadow: var(--shadow), inset 0 0 0 1.5px var(--blue); }
+
+/* the return */
+.split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.gains { display: grid; gap: 18px; }
+.gains li { display: grid; gap: 4px; padding-left: 18px; border-left: 2px solid var(--rule-2); }
+.gains p { color: var(--ink-2); font-size: 15.5px; }
+.chart { background: var(--paper); border-radius: var(--radius); padding: 18px 18px 12px; display: grid; gap: 8px; min-width: 0; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart figcaption { font: 12px var(--mono); color: var(--muted); }
+.c-cap { font: 500 10.5px var(--mono); letter-spacing: .1em; fill: #667082; }
+.c-lbl { font: 500 13px var(--display); fill: #3b4250; }
+.c-lbl.ours { fill: #2447e6; font-weight: 600; }
+.c-lbl.strong { fill: #0a0c12; font-weight: 600; }
+
+/* evidence sample */
+.sample { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; display: grid; gap: 16px; }
+.stamp { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 5px 10px; width: fit-content; }
+.docs { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .9fr); gap: 14px; }
+.doc { border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; font-size: 13.5px; }
+.doc h4 { display: flex; justify-content: space-between; gap: 10px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.doc h4 span:last-child { color: var(--ink); }
+.doc .scroll { overflow-x: auto; }
+.doc table { width: 100%; border-collapse: collapse; font: 12.5px var(--mono); font-variant-numeric: tabular-nums; }
+.doc th { text-align: left; font-weight: 500; color: var(--muted); padding: 0 10px 6px 0; white-space: nowrap; }
+.doc td { padding: 7px 10px 7px 0; border-top: 1px solid var(--rule); white-space: nowrap; color: var(--ink-2); }
+.doc td.id { color: var(--blue-deep); font-weight: 600; }
+.ok { color: var(--pass); font-weight: 600; }
+.open { color: var(--warn); font-weight: 600; }
+.rung { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+.rung .track { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: #e9ecf2; overflow: hidden; }
+.rung .track span { display: block; height: 100%; background: var(--pass); border-radius: 999px; }
+.rung .ok, .rung .open { font: 600 12.5px var(--mono); font-variant-numeric: tabular-nums; }
+.doc .fine { font-size: 12px; color: var(--muted); }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
+.kv dt { color: var(--muted); }
+.kv dd { font-weight: 550; }
+.sig { border-top: 1px solid var(--rule); padding-top: 10px; display: flex; justify-content: space-between; gap: 10px; align-items: end; }
+.sig .line { font: italic 500 18px Georgia, "Times New Roman", serif; border-bottom: 1px solid var(--ink); padding-bottom: 2px; margin-bottom: 4px; }
+.sig small { font: 11px var(--mono); color: var(--muted); }
+
+/* comparison */
+.cmp-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 14px 16px; border-top: 1px solid var(--rule); }
+.cmp thead th { border-top: 0; font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cmp tbody th { font-weight: 650; white-space: nowrap; }
+.cmp td { color: var(--ink-2); }
+.cmp .ours th, .cmp .ours td { background: var(--blue); color: #ffffff; border-top-color: var(--blue); font-weight: 550; }
+@media (max-width: 899px) {
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; }
+  .cmp thead { display: none; }
+  .cmp tbody th { border-top: 1px solid var(--rule); padding-bottom: 6px; font-size: 17px; white-space: normal; }
+  .cmp td { border-top: 0; padding-block: 5px; }
+  .cmp td::before { content: attr(data-label); display: block; font: 500 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .cmp .ours td::before { color: #cdd8ff; }
+  .cmp tr td:last-child { padding-bottom: 16px; }
+}
+
+/* contact and footer */
+.cta { background: var(--night); color: #eef1f8; scroll-margin-top: 72px; }
+.cta .lead { color: #b4bdd2; }
+.cta .note { color: #8490aa; }
+.foot { background: var(--night); color: #8490aa; font-size: 13.5px; border-top: 1px solid #222b45; }
+.foot .wrap { padding-block: 26px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+
+/* ---------- narrow and short screens ---------- */
+@media (max-width: 899px) {
+  .beat-in { grid-template-columns: minmax(0, 1fr); padding-block: 96px 56px; gap: 28px; }
+  .split, .docs { grid-template-columns: minmax(0, 1fr); }
+  .cards.c3, .cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cards.c3, .cards.c4, .kit-grid { grid-template-columns: minmax(0, 1fr); }
+  .ba-row { grid-template-columns: minmax(0, 1fr); }
+  .ba-row .to { transform: rotate(90deg); }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .beat-in { padding-block: 84px 44px; }
+  .points { display: none; }
+}
+</style>
+
+<nav class="bar" aria-label="Main">
+  <a class="brand" href="#stage" aria-label="Applejack Solutions, back to top">
+    <svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="6" fill="none" stroke="#3a4058"/><path d="M6 19 L13 6 L20 19 M9 14 H17" fill="none" stroke="#7d9bff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="19" r="2" fill="#5fd09a"/></svg>
+    <span>Applejack Solutions</span>
+  </a>
+  <span class="links">
+    <a href="#during" data-go="1">How we work</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#ways-in">Engagements</a>
+  </span>
+  <a class="go" href="#contact">Tell us about your system</a>
+</nav>
+<div class="review"><div class="dock" id="dock" role="group" aria-label="Opening screen"><span>Opening</span><button type="button" data-o="dark">A · Dark</button><button type="button" data-o="light">B · Light</button></div><div class="tag">Concept mock-up · illustrative system</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#222222" stroke-width="1.2"/></marker>
+  <marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker>
+  <marker id="arK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6aa0"/></marker>
+</defs></svg>
+
+<main>
+<div class="stage" id="stage">
+  <div class="pin" id="pin">
+    <div class="grid-dots" id="dots"></div>
+    <section class="beat b-before tone-dark" id="before">
+      <div class="beat-in">
+        <div class="copy">
+          <span class="eyebrow">Verified software for complex machines</span>
+          <h1>Your control software is a black box.</h1>
+          <p class="lead">You hand your intent to a contractor and pay for a project. Requirements, design, build and validation happen out of sight. The product comes back. The reasoning behind it doesn't.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Tell us about your system</a>
+            <button class="btn quiet" type="button" id="openBtn">Open the box ↓</button>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="flat-box" aria-hidden="true">
+            <div class="cap"><span>Contractor · priced per project</span><span>Out of sight</span></div>
+            <ul><li>Requirements</li><li>Design</li><li>Planning</li><li>Build</li><li>Validation</li></ul>
+            <div class="name"><span>The software</span><small>Black box</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="cue">Scroll to open the box ↓</div>
+    </section>
+
+    <section class="beat b-during tone-light" id="during">
+      <div class="beat-in">
+        <div class="copy">
+          <h2>See it being built.</h2>
+          <p class="lead">Inside the box are four layers. We build your software in them, and you can look into every one while the work is happening.</p>
+          <ol class="key">
+            <li><i>01</i><u style="--c:#ffffff"></u><span><b>Your window.</b> A live view of the build.</span></li>
+            <li><i>02</i><u style="--c:#dfe5f6"></u><span><b>Engineers and agents.</b> Who does the work.</span></li>
+            <li><i>03</i><u style="--c:#0c1022"></u><span><b>The map.</b> Your whole system, connected.</span></li>
+            <li><i>04</i><u style="--c:#2447e6"></u><span><b>Your product.</b> All of it, verified.</span></li>
+          </ol>
+        </div>
+        <div class="visual">
+          <div class="rig-wrap" id="rigWrap" role="img" aria-label="A closed black box labelled out of sight opens. Four cards rise out of it and separate into a stack: your window, engineers and agents, the map, and your product. Each card then rises out of the stack in turn and faces you.">
+            <div class="glow" id="glow"></div>
+            <div class="rig" id="rig" aria-hidden="true">
+              <div class="base" id="base"></div>
+
+              <div class="plate s-product" data-k="0">
+                <div class="plate-in">
+                  <div class="kit-grid kit-pv"><div class="got"><div class="pv pv-map"><svg viewBox="0 0 200 62"><g stroke="#b9c4e2" stroke-width="1" fill="none"><path d="M30 40 L70 18 L110 36 L150 16 L176 42 M70 18 L96 50 L110 36 M150 16 L130 50 L96 50 M30 40 L52 52"/></g><g><circle cx="30" cy="40" r="4" fill="#7d9bff"/><circle cx="70" cy="18" r="5" fill="#2f5bff"/><circle cx="110" cy="36" r="4" fill="#5ad1e6"/><circle cx="150" cy="16" r="5" fill="#0f8a5f"/><circle cx="176" cy="42" r="4" fill="#f2b483"/><circle cx="96" cy="50" r="4" fill="#0f8a5f"/><circle cx="130" cy="50" r="3.5" fill="#7d9bff"/><circle cx="52" cy="52" r="3.5" fill="#5ad1e6"/></g></svg></div><b>Product Ontology</b><p>Requirements, decisions, tests and results. Yours to keep.</p><small>Handed over</small></div><div class="got"><div class="pv pv-code"><pre>src/control/dosing.c
+src/drivers/pump.c
+src/safety/interlock.c
+<i>tag v2.1.0 · 148 files</i></pre></div><b>The code</b><p>Every file traced to the requirement it serves.</p><small>Handed over</small></div><div class="got"><div class="pv pv-env"><pre class="term">$ make test
+382 passed in 41 s
+$ make flash
+<i>target ready</i></pre></div><b>Development environment</b><p>Build, simulate and test it yourself.</p><small>Handed over</small></div><div class="got"><div class="pv pv-bench"><svg viewBox="0 0 200 62"><path d="M10 16 H70 V26 H190" fill="none" stroke="#0a0c12" stroke-width="1.6"/><path d="M10 40 H70 C 96 40, 104 54, 126 54 H190" fill="none" stroke="#2f5bff" stroke-width="1.8"/><path d="M70 8 V58 M126 30 V58" stroke="#b9c1cf" stroke-dasharray="3 3"/><text x="98" y="36" text-anchor="middle" style="font:600 10px var(--mono);fill:#0b7550">142 ms</text></svg></div><b>Test bench</b><p>Proves timing and functionality on real hardware.</p><small>Handed over</small></div><div class="got"><div class="pv pv-run"><div class="up"><span>Running</span><b>31 days</b><svg viewBox="0 0 120 22"><path d="M0 14 L12 12 L24 15 L36 11 L48 13 L60 10 L72 13 L84 11 L96 12 L108 10 L120 12" fill="none" stroke="#0f8a5f" stroke-width="1.6"/></svg></div></div><b>The running product</b><p>Installed and accepted on your machine.</p><small>Running</small></div><div class="got"><div class="pv pv-evi"><div class="sg"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 L28 8 V17 C28 24 23 28.5 17 31 C11 28.5 6 24 6 17 V8 Z"/><path d="M12 17 L15.5 20.5 L22 13"/></svg><span><b>64 of 64 proven</b><small>Release v2.1.0, signed</small></span></div></div><b>Signed evidence</b><p>Proof for every requirement.</p><small>Kept current</small></div></div>
+                </div>
+                <span class="plate-tab"><i>04</i>Your product</span>
+              </div>
+
+              <div class="plate s-map" data-k="1">
+                <div class="plate-in">
+                  <div class="mapviews"><svg id="mapB" viewBox="0 0 720 430"></svg></div>
+                </div>
+                <div class="g3-wrap" id="g3wrap" hidden><div class="g3" id="g3"><div id="g3canvas"></div><div class="g3-lab" id="g3lab"></div><div class="g3-title">Ontology-based agentic engineering</div><div class="g3-hint">Drag to rotate · click a sphere</div><div class="g3-cap" id="g3cap"></div></div></div>
+                <span class="plate-tab"><i>03</i>The map</span>
+              </div>
+
+              <div class="plate s-exec" data-k="2">
+                <div class="browser">
+                  <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-nav"><span>‹</span><span>›</span></span><span class="br-url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg><span><b>app.applejacksolutions.com</b>/dosing-controller/model</span></span></div>
+                  <div class="br-screen"><div class="br-page">
+                    <aside class="pg-side">
+                      <div class="pg-brand"><svg width="20" height="20" viewBox="0 0 26 26"><rect x="0.5" y="0.5" width="25" height="25" rx="6" fill="#0d0f17"/><path d="M6 19 L13 6 L20 19 M9 14 H17" fill="none" stroke="#7d9bff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="19" r="2" fill="#5fd09a"/></svg>Applejack</div>
+                      <div class="pg-proj"><small>Project</small><b>Dosing controller <span>▾</span></b></div>
+                      <ul class="pg-nav"><li data-n="over"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</li><li data-n="map" class="on"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="8" cy="12" r="2"/><path d="M6 4h4M5 6l2 4M11 6l-2 4"/></svg>System model</li><li data-n="req"><svg viewBox="0 0 16 16"><path d="M4 2h6l3 3v9H4zM6 8h5M6 11h5"/></svg>Requirements</li><li data-n="rev"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg>Reviews<em>2</em></li><li data-n="test"><svg viewBox="0 0 16 16"><path d="M6 2v4l-3 7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-3-7V2M5 2h6"/></svg>Tests</li><li data-n="evi"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM6 8l1.5 1.5L10 7"/></svg>Evidence</li><li data-n="act"><svg viewBox="0 0 16 16"><path d="M2 8h3l2-5 3 10 2-5h2"/></svg>Activity</li></ul>
+                      <div class="pg-me"><span class="pg-av">SA</span><span><b>System architect</b><small>Engineering view</small></span></div>
+                    </aside>
+                    <header class="pg-top">
+                      <span class="pg-crumb">Dosing controller / System model / <b>ControllerSoftware</b></span>
+                      <span class="pg-search">Search requirements, tests, results</span>
+                      <span class="pg-live">Live</span>
+                      <span class="pg-avs"><span class="pg-av">SA</span><span class="pg-av g">CE</span><span class="pg-av b">YOU</span></span>
+                    </header>
+
+                    <div class="pg-main pg-model">
+                      <div class="pg-h"><h3>ControllerSoftware</h3><span class="pg-pill ok">Model valid</span><span class="end"><i class="pg-chip">Text</i><i class="pg-chip">Diagram</i><i class="pg-chip on">Both</i></span></div>
+                      <div class="pg-card pg-sheet"><svg id="archC" viewBox="0 0 752 522"></svg></div>
+                    </div>
+                  </div></div>
+                </div>
+                <span class="plate-tab"><i>02</i>Engineers and agents</span>
+              </div>
+
+              <div class="plate s-window" data-k="3">
+                <div class="browser">
+                  <div class="br-bar"><span class="br-dots"><i></i><i></i><i></i></span><span class="br-nav"><span>‹</span><span>›</span></span><span class="br-url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg><span><b>app.applejacksolutions.com</b>/dosing-controller</span></span></div>
+                  <div class="br-screen"><div class="br-page">
+                    <aside class="pg-side">
+                      <div class="pg-brand"><svg width="20" height="20" viewBox="0 0 26 26"><rect x="0.5" y="0.5" width="25" height="25" rx="6" fill="#0d0f17"/><path d="M6 19 L13 6 L20 19 M9 14 H17" fill="none" stroke="#7d9bff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="19" r="2" fill="#5fd09a"/></svg>Applejack</div>
+                      <div class="pg-proj"><small>Project</small><b>Dosing controller <span>▾</span></b></div>
+                      <ul class="pg-nav"><li data-n="over" class="on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Overview</li><li data-n="map"><svg viewBox="0 0 16 16"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="8" cy="12" r="2"/><path d="M6 4h4M5 6l2 4M11 6l-2 4"/></svg>System map</li><li data-n="req"><svg viewBox="0 0 16 16"><path d="M4 2h6l3 3v9H4zM6 8h5M6 11h5"/></svg>Requirements</li><li data-n="rev"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg>Reviews<em>2</em></li><li data-n="test"><svg viewBox="0 0 16 16"><path d="M6 2v4l-3 7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l-3-7V2M5 2h6"/></svg>Tests</li><li data-n="evi"><svg viewBox="0 0 16 16"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM6 8l1.5 1.5L10 7"/></svg>Evidence</li><li data-n="act"><svg viewBox="0 0 16 16"><path d="M2 8h3l2-5 3 10 2-5h2"/></svg>Activity</li></ul>
+                      <div class="pg-me"><span class="pg-av b">YOU</span><span><b>Your team</b><small>Customer view</small></span></div>
+                    </aside>
+                    <header class="pg-top">
+                      <span class="pg-crumb">Dosing controller / <b>Overview</b></span>
+                      <span class="pg-search">Search requirements, tests, results</span>
+                      <span class="pg-live">Live</span>
+                      <span class="pg-avs"><span class="pg-av">SA</span><span class="pg-av g">CE</span><span class="pg-av b">YOU</span></span>
+                    </header>
+
+                    <div class="pg-main">
+                      <ol class="pg-steps"><li class="done">Intake <small>done</small></li><li class="done">System design <small>done</small></li><li class="now">Build <small>now</small></li><li>Delivery <small>next</small></li><li>Sustain <small>after</small></li></ol>
+                      <div class="pg-kpis">
+                        <div class="pg-card"><span class="pg-lab">Parts verified</span><b>3 <i>of 7</i></b><span>Controller, sensors, data log</span></div>
+                        <div class="pg-card"><span class="pg-lab">Requirements proven</span><b>41 <i>of 64</i></b><span>Each has a passing test</span></div>
+                        <div class="pg-card"><span class="pg-lab">Tests online</span><b>118</b><span>9 added this week</span></div>
+                        <div class="pg-card hot"><span class="pg-lab">Waiting on you</span><b>2</b><span>1 review, 1 sign-off</span></div>
+                      </div>
+                      <div class="pg-cols" style="grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr)">
+                        <div class="pg-card"><h4>Requirements proven, by week <span class="pg-pill ok">On plan</span></h4>
+                          <svg class="pg-chart" viewBox="0 0 480 272">
+                            <g stroke="#eef0f4" stroke-width="1"><line x1="30" y1="250" x2="470" y2="250"/><line x1="30" y1="145" x2="470" y2="145"/><line x1="30" y1="40" x2="470" y2="40"/></g>
+                            <text x="24" y="253" text-anchor="end">0</text><text x="24" y="148" text-anchor="end">32</text><text x="24" y="43" text-anchor="end">64</text>
+                            <line x1="30" y1="250" x2="460" y2="40" stroke="#b9c1cf" stroke-width="1.5" stroke-dasharray="5 5"/>
+                            <path d="M30 250 L69.1 236.9 L108.2 220.5 L147.3 194.2 L186.4 171.3 L225.5 151.6 L264.5 131.9 L303.6 115.5 V250 Z" fill="#2f5bff" opacity=".12"/>
+                            <path d="M30 250 L69.1 236.9 L108.2 220.5 L147.3 194.2 L186.4 171.3 L225.5 151.6 L264.5 131.9 L303.6 115.5" fill="none" stroke="#2f5bff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+                            <circle cx="303.6" cy="115.5" r="4.5" fill="#ffffff" stroke="#2f5bff" stroke-width="2.4"/>
+                            <text x="296" y="102" text-anchor="end" style="fill:#0a0c12;font-weight:600">41 today</text>
+                            <text x="456" y="62" text-anchor="end">plan</text>
+                            <text x="30" y="267">week 1</text><text x="460" y="267" text-anchor="end">week 12</text>
+                          </svg>
+                        </div>
+                        <div class="pg-card"><h4>Waiting on you</h4>
+                          <ul class="pg-rows">
+                            <li><span><b>Review: Interlocks</b><br>2 comments from our engineers</span><span class="pg-btn end">Open</span></li>
+                            <li><span><b>Sign-off: REQ-031</b><br>Interlock timing, 142 ms measured</span><span class="pg-btn ghost end">Sign</span></li>
+                          </ul>
+                          <span class="pg-lab">Today</span>
+                          <ul class="pg-rows">
+                            <li><span class="pg-pill test">Tests</span><span>Dosing pump: 12 of 14 passing</span></li>
+                            <li><span class="pg-pill ok">Accepted</span><span>DEC-012 Hardware watchdog</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="pg-card"><ul class="pg-parts">
+                        <li>Controller<span class="pg-bar"><i style="width:100%"></i></span></li><li>Sensor interface<span class="pg-bar"><i style="width:100%"></i></span></li><li>Data log<span class="pg-bar"><i style="width:100%"></i></span></li>
+                        <li>Dosing pump<span class="pg-bar"><i style="width:86%;--c:#2f5bff"></i></span></li><li>Interlocks<span class="pg-bar"><i style="width:60%;--c:#d9940f"></i></span></li><li>Operator screen<span class="pg-bar"><i style="width:30%;--c:#9aa3b2"></i></span></li><li>Recipes<span class="pg-bar"><i style="width:4%;--c:#9aa3b2"></i></span></li>
+                      </ul></div>
+                    </div>
+
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="wall wall-l" id="wallL"></div>
+              <div class="wall wall-b" id="wallB"></div>
+              <div class="lid" id="lid">
+                <div class="cap"><span>Contractor · priced per project</span><span>Out of sight</span></div>
+                <ul><li>Requirements</li><li>Design</li><li>Planning</li><li>Build</li><li>Validation</li></ul>
+                <div class="name"><span>The software</span><small>Black box</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat s-window" id="layer-1">
+      <div class="beat-in">
+        <div class="copy">
+          <h2>A live window into your product.</h2>
+          <p class="lead">Follow the development as it happens. Open any part of your system and view the requirements, design, tests, and results.</p>
+          <ul class="points">
+            <li>Live status for every part of the system</li>
+            <li>Comment and join reviews alongside our engineers</li>
+            <li>Test drive prototypes and provide real-time feedback</li>
+          </ul>
+        </div>
+        <div class="visual"></div>
+      </div>
+    </section>
+
+    <section class="beat s-exec" id="layer-2">
+      <div class="beat-in">
+        <div class="copy">
+          <h2>Engineers design it. Agents build inside the design.</h2>
+          <p class="lead">Our engineers set the architecture, the tests and the pass criteria. Agents do the building. Rules check every piece of agent work, and an engineer accepts it before it reaches your window.</p>
+        </div>
+        <div class="visual"></div>
+      </div>
+    </section>
+
+    <section class="beat s-map" id="layer-3">
+      <div class="beat-in">
+        <div class="copy">
+          <h2>A map of your whole system.</h2>
+          <p class="lead">Every requirement, interface, hazard, decision, test, file and result, and how they connect. Agents work from this map, so anything missing shows up as a gap we can count. That is how the last 20% gets finished.</p>
+        </div>
+        <div class="visual"></div>
+      </div>
+    </section>
+
+    <section class="beat s-product" id="layer-4">
+      <div class="beat-in">
+        <div class="copy">
+          <h2>Get the whole product. Run it yourself.</h2>
+          <p class="lead">Everything above produces this, and all of it goes to your team. Done means every requirement in the map has a passing test and evidence behind it. Your engineers make the next change themselves.</p>
+          <p class="note">Keep us on to sustain it if you want to. It runs without us.</p>
+          <a class="btn" href="#contact">Tell us about your system →</a>
+        </div>
+        <div class="visual"></div>
+      </div>
+    </section>
+
+    <div class="steps" id="steps" role="group" aria-label="Scene"><button type="button" data-i="0" aria-label="The black box"></button><button type="button" data-i="1" aria-label="The four layers"></button><button type="button" data-i="2" aria-label="Layer 1, your window"></button><button type="button" data-i="3" aria-label="Layer 2, engineers and agents"></button><button type="button" data-i="4" aria-label="Layer 3, the map"></button><button type="button" data-i="5" aria-label="Layer 4, your product"></button></div>
+  </div>
+</div>
+
+<section class="band" id="changed">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">What changed</span>
+      <h2>Code got cheap. Knowing what's inside the box didn't.</h2>
+      <p class="lead">AI has collapsed the cost of writing code. The part that matters on a machine costs what it always did: knowing exactly what the system must do, making it hold together on real hardware, and proving that it works. That is the part we do.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-row"><div class="was"><small>Before</small>Your engineers manage a contractor team</div><span class="to" aria-hidden="true">→</span><div class="now"><small>After</small>Your engineers own intent and accept evidence</div></div>
+      <div class="ba-row new"><div class="was"><small>Before</small>You see the work when it is delivered</div><span class="to" aria-hidden="true">→</span><div class="now"><small>After</small>You watch it being built, comment on it and join the reviews</div></div>
+      <div class="ba-row"><div class="was"><small>Before</small>Requirements, design and test plans live in separate Word documents</div><span class="to" aria-hidden="true">→</span><div class="now"><small>After</small>Requirements, decisions, tests, code and results live in one linked map</div></div>
+      <div class="ba-row"><div class="was"><small>Before</small>The software comes back as a black box</div><span class="to" aria-hidden="true">→</span><div class="now"><small>After</small>Agents build inside hard boundaries, and an independent verifier checks every change</div></div>
+      <div class="ba-row"><div class="was"><small>Before</small>Every change goes back through the contractor</div><span class="to" aria-hidden="true">→</span><div class="now"><small>After</small>Your team makes the next change itself</div></div>
+    </div>
+    <p class="pull">We don't teach you the new way. We deliver your system already built that way.</p>
+  </div>
+</section>
+
+<section class="band white" id="return">
+  <div class="wrap">
+    <div class="split">
+      <div class="head">
+        <span class="eyebrow">The return</span>
+        <h2>What changes when the rebuild is affordable</h2>
+        <ul class="gains">
+          <li><h3>The rewrite you've been deferring is back on the table.</h3><p>A ground-up rebuild of your control system stops being the project nobody can justify.</p></li>
+          <li><h3>The contractor dependency ends.</h3><p>Your own engineers maintain and extend the system. The knowledge stays in your building.</p></li>
+          <li><h3>Quality you can show.</h3><p>Every requirement is linked to a test and a result, built up as the work happens.</p></li>
+        </ul>
+      </div>
+      <figure class="chart">
+        <svg viewBox="0 0 640 360" role="img" aria-label="Illustrative chart of cumulative cost over time, with no figures. Renting a contractor team rises steadily. Building with Applejack rises steeply at first, then flattens once your own team runs the system. The lines cross, and after that the gap between them is what you stop paying for.">
+          <text x="60" y="26" class="c-cap">CUMULATIVE COST</text>
+          <text x="600" y="26" text-anchor="end" class="c-cap">ILLUSTRATIVE · NOT TO SCALE</text>
+          <line x1="60" y1="40" x2="60" y2="310" stroke="#c9cfd8" stroke-width="1"/>
+          <line x1="60" y1="310" x2="600" y2="310" stroke="#c9cfd8" stroke-width="1"/>
+          <text x="600" y="334" text-anchor="end" class="c-cap">TIME →</text>
+          <polygon points="285.3,205.7 600,60 600,175" fill="#2f5bff" opacity=".1"/>
+          <line x1="60" y1="310" x2="600" y2="60" stroke="#8a93a3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M60 310 C 80 280, 130 232, 190 215 L 600 175" stroke="#2f5bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="285.3" cy="205.7" r="5.5" fill="#ffffff" stroke="#0a0c12" stroke-width="2"/>
+          <text x="118" y="196" text-anchor="middle" class="c-lbl">Assess and build</text>
+          <text x="296" y="232" class="c-lbl strong">Crossover</text>
+          <text x="590" y="52" text-anchor="end" class="c-lbl">Keep renting a contractor team</text>
+          <text x="590" y="198" text-anchor="end" class="c-lbl ours">Build it once, then run it yourself</text>
+          <text x="590" y="128" text-anchor="end" class="c-lbl strong">What you stop paying for</text>
+        </svg>
+        <figcaption>Illustrative only. Actual costs depend on the system and the scope.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="evidence">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">How we keep it right</span>
+      <h2>AI gets you to 80%. We close the gap to 100%.</h2>
+      <p class="lead">Agents are fast. They are also confident when they're wrong, and on a machine, wrong costs hardware. A study of 718 firms found that with AI, coding activity rose sharply, review time per change rose by about half, and finished work barely moved. So we never take an agent's word for anything.</p>
+    </div>
+    <div class="cards c3">
+      <div class="card"><h3>Agents work inside hard boundaries.</h3><p>Every subsystem sits behind an explicit interface contract. Requirements must be measurable before an agent sees them. Safety and interlock code is walled off by the environment, not by instructions.</p></div>
+      <div class="card"><h3>An independent verifier decides.</h3><p>People write the tests before any code exists. A harness no agent can influence decides pass or fail, from simulation up to hardware in the loop. No agent grades its own work.</p></div>
+      <div class="card"><h3>Every release ships with signed evidence.</h3><p>Requirements traced to tests and results, hardware timing captures, the risk record, and a release signed by a named system software architect.</p></div>
+    </div>
+    <figure class="sample">
+      <span class="stamp">Illustrative sample</span>
+      <div class="docs">
+        <div class="doc">
+          <h4><span>Traceability matrix</span><span>4 of 38</span></h4>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Requirement</th><th>Design</th><th>Tests</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td class="id">REQ-0141</td><td>SM-03</td><td>TC-0141-A</td><td class="ok">✓ Pass</td></tr>
+                <tr><td class="id">REQ-0142</td><td>IF-07 · SM-03</td><td>TC-0142-A·B·C</td><td class="ok">✓ Pass</td></tr>
+                <tr><td class="id">REQ-0143</td><td>IF-07</td><td>TC-0143-A</td><td class="ok">✓ Pass</td></tr>
+                <tr><td class="id">REQ-0144</td><td>IF-09</td><td>TC-0144-A</td><td class="open">◐ Open · W-02</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="doc">
+          <h4><span>Results by rung</span><span>369 / 370</span></h4>
+          <div class="rung"><span>Static checks</span><span class="ok">✓ 48 / 48</span><div class="track"><span style="width:100%"></span></div></div>
+          <div class="rung"><span>Unit tests</span><span class="ok">✓ 212 / 212</span><div class="track"><span style="width:100%"></span></div></div>
+          <div class="rung"><span>Software in the loop</span><span class="ok">✓ 96 / 96</span><div class="track"><span style="width:100%"></span></div></div>
+          <div class="rung"><span>Hardware in the loop</span><span class="open">◐ 13 / 14</span><div class="track"><span style="width:92.8%"></span></div></div>
+          <p class="fine">1 open item, waived as W-02 and accepted by the customer's engineer.</p>
+        </div>
+        <div class="doc">
+          <h4><span>Release record</span><span>v2.1.0</span></h4>
+          <dl class="kv">
+            <dt>Scope</dt><dd>38 requirements</dd>
+            <dt>Verified by</dt><dd>Independent harness</dd>
+            <dt>Open items</dt><dd>1, listed and accepted</dd>
+            <dt>Accepted by</dt><dd>Customer engineer</dd>
+          </dl>
+          <div class="sig"><div><div class="line">A. Architect</div><small>System software architect</small></div><small>sha a3f9·c21e</small></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="band white" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Who else could you call?</span>
+      <h2>Replace the contractor team, not just the code.</h2>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">What you buy</th><th scope="col">Can you see it during the build?</th><th scope="col">Who holds the knowledge afterward</th><th scope="col">Proven on your hardware</th><th scope="col">Can your team run it without them?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contractor teams</th><td data-label="What you buy">Engineering hours or a fixed project</td><td data-label="Can you see it during the build?">Status reports</td><td data-label="Who holds the knowledge afterward">The contractor</td><td data-label="Proven on your hardware">Validation artifacts, without the reasoning</td><td data-label="Can your team run it without them?">No</td></tr>
+          <tr><th scope="row">AI consultancies</th><td data-label="What you buy">Training and advice on AI tools</td><td data-label="Can you see it during the build?">Nothing is built</td><td data-label="Who holds the knowledge afterward">Your team, still in the old lifecycle</td><td data-label="Proven on your hardware">Not their job</td><td data-label="Can your team run it without them?">Someone still has to build it</td></tr>
+          <tr><th scope="row">Platform vendors</th><td data-label="What you buy">Their controllers and their software layer</td><td data-label="Can you see it during the build?">No. It ships finished</td><td data-label="Who holds the knowledge afterward">The vendor, for their layer</td><td data-label="Proven on your hardware">For their layer</td><td data-label="Can your team run it without them?">Only their layer</td></tr>
+          <tr><th scope="row">AI coding tools</th><td data-label="What you buy">Faster code</td><td data-label="Can you see it during the build?">Only the code</td><td data-label="Who holds the knowledge afterward">Whoever reviews it</td><td data-label="Proven on your hardware">They stop at the edge of the hardware</td><td data-label="Can your team run it without them?">Only if you already have the architecture and the verification</td></tr>
+          <tr class="ours"><th scope="row">Applejack Solutions</th><td data-label="What you buy">The whole product, verified</td><td data-label="Can you see it during the build?">Yes. A live window into the build</td><td data-label="Who holds the knowledge afterward">You: one map of requirements, decisions, tests, code and results</td><td data-label="Proven on your hardware">From simulation to hardware in the loop</td><td data-label="Can your team run it without them?">Yes. That's the point.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ways-in">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Where teams start</span>
+      <h2>Four ways in</h2>
+    </div>
+    <div class="cards c4">
+      <div class="card"><h3>An aging controller.</h3><p>The original authors are gone, the documentation stopped matching the code years ago, and every change feels risky. We map what it actually does, then rebuild it.</p></div>
+      <div class="card"><h3>A new machine.</h3><p>A new tool or instrument needs a complete software stack, and your team is already full. We build it from requirements up, with your engineers at every gate.</p></div>
+      <div class="card"><h3>A backlog you can't staff.</h3><p>The work is defined, but there's nobody to do it. We deliver it as verified changes, not hours.</p></div>
+      <div class="card"><h3>AI-written code you need to trust.</h3><p>Your team is shipping agent-written software and review can't keep up. We verify it independently and give you the evidence. No machine required.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tell us about the system.</h2>
+      <p class="lead">What it does, who maintains it today, and what you'd change if a rebuild were affordable. We'll tell you plainly whether we're a fit, and where we'd start.</p>
+      <p class="note">The contact form goes here. This page is a concept mock-up: the dosing controller is an illustrative system, and the customer window is a design concept.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Applejack Solutions · Verified software for complex machines</span><span>How we work · Evidence · Engagements · Thinking · About</span></div></footer>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const $ = id => document.getElementById(id);
+
+  /* ---------- layer 2: the system model, written as SysML v2 text beside its rendered diagram ---------- */
+  const T = (g, x, y, str, cls = "", a = "start") => g.append(mk("text", {class: "u " + cls, x, y, "text-anchor": a}, str));
+  const R = (g, x, y, w, h, cls, rx = 0) => g.append(mk("rect", {class: cls, x, y, width: w, height: h, rx}));
+  const L = (g, pts, cls = "u-line", end) => { const a = {class: cls, points: pts.map(p => p.join(",")).join(" ")}; if (end) a["marker-end"] = `url(#${end})`; g.append(mk("polyline", a)); };
+  const C = $("archC");
+  if (C) {
+    const SRC = ["package DosingController {", "  part def ControllerSoftware {", "    port lidIn : ~LidStatePort;", "    port flowIn : ~FlowPort;", "    port drive : PumpDrivePort;", "", "    part sensorIf : SensorInterface;", "    part ctrl : DosingControl;", "    part pumpDrv : PumpDriver;", "    part log : DataLog;", "    part ilk : InterlockMonitor;", "", "    connect lidIn to ilk.lid;", "    connect flowIn to sensorIf.raw;", "    flow sensorIf.measured to ctrl.flowIn;", "    flow ctrl.cmd to pumpDrv.cmd;", "    flow ctrl.dose to log.entry;", "    flow ilk.cutPower to pumpDrv.enable;", "", "    satisfy StopOnLidOpen by ilk;", "  }", "", "  requirement def StopOnLidOpen {", "    attribute limit = 200 [ms];", "    require constraint { stopTime <= limit }", "  }", "}"];
+    const KW = /\b(requirement def|require constraint|part def|package|part|port|connect|flow|satisfy|attribute|to|by)\b/;
+    R(C, 6, 6, 326, 510, "f-code");
+    SRC.forEach((ln, i) => {
+      const y = 28 + i * 17.5, body = ln.trim(), t = mk("text", {class: "u m", x: 34 + (ln.length - body.length) * 5.7, y});
+      T(C, 26, y, String(i + 1), "m ln", "end");
+      body.split(KW).forEach((part, j) => { if (part) t.append(mk("tspan", j % 2 ? {class: "k"} : {}, part)); });
+      C.append(t);
+    });
+    R(C, 346, 40, 390, 330, "f-v2"); T(C, 541, 56, "«part def»", "s", "middle"); T(C, 541, 70, "ControllerSoftware", "b", "middle"); L(C, [[346, 78], [736, 78]]);
+    const part = (x, y, n, ty) => { R(C, x, y, 128, 44, "f-v2", 9); T(C, x + 64, y + 14, "«part»", "s", "middle"); T(C, x + 64, y + 27, n, "b", "middle"); T(C, x + 64, y + 38, ": " + ty, "s", "middle"); };
+    part(396, 96, "sensorIf", "SensorInterface"); part(396, 200, "log", "DataLog"); part(396, 304, "ilk", "InterlockMonitor"); part(596, 96, "ctrl", "DosingControl"); part(596, 206, "pumpDrv", "PumpDriver");
+    L(C, [[524, 118], [596, 118]], "u-line", "arF"); T(C, 560, 112, "measured", "s", "middle");
+    L(C, [[660, 140], [660, 206]], "u-line", "arF"); T(C, 666, 177, "cmd", "s");
+    L(C, [[596, 132], [560, 132], [560, 222], [524, 222]], "u-line", "arF"); T(C, 554, 182, "dose", "s", "end");
+    L(C, [[524, 326], [660, 326], [660, 250]], "u-line", "arF"); T(C, 592, 320, "cutPower", "s", "middle");
+    L(C, [[346, 118], [396, 118]]); L(C, [[346, 326], [396, 326]]); L(C, [[724, 228], [736, 228]]);
+    [[346, 118], [346, 326], [736, 228]].forEach(([x, y]) => R(C, x - 4.5, y - 4.5, 9, 9, "f-v2"));
+    T(C, 354, 134, "flowIn", "s"); T(C, 354, 342, "lidIn", "s"); T(C, 732, 264, "drive", "s", "end");
+    R(C, 396, 398, 230, 86, "f-v2"); T(C, 511, 413, "«requirement def»", "s", "middle"); T(C, 511, 427, "StopOnLidOpen", "b", "middle"); L(C, [[396, 434], [626, 434]]);
+    T(C, 404, 449, "id = REQ-031", "s"); T(C, 404, 462, "limit = 200 [ms]", "s"); T(C, 404, 475, "{ stopTime <= limit }", "s");
+    L(C, [[460, 348], [460, 398]], "u-dash", "arO"); T(C, 467, 388, "«satisfy»", "s");
+  }
+
+  /* ---------- layer 3: the kinds of record kept for a system and how they link ---------- */
+  const GROUP = {asked: "#7d9bff", design: "#5ad1e6", build: "#e4e7ee", proof: "#5fd09a", govern: "#f2b483"};
+  const KINDS = [["Need", "asked", "What you asked for, in your words."], ["Requirement", "asked", "A measurable statement of what the system must do."], ["Hazard", "asked", "Something that could hurt people or hardware."],
+    ["Decision", "design", "A design choice and the reason for it."], ["Interface", "design", "The contract between two parts."], ["Design", "design", "The part of the architecture that does the job."],
+    ["Code", "build", "The files that implement the design."], ["Test", "proof", "How a requirement is checked on the bench."], ["Result", "proof", "What the test measured, every time it runs."],
+    ["Evidence", "proof", "The signed record that a requirement is proven."], ["Review", "govern", "Where you and our engineers approve the work."], ["Release", "govern", "What ships, with its evidence attached."], ["Change", "govern", "A requested change and everything it touches."]];
+  const RELS = [["Requirement", "comes from", "Need"], ["Requirement", "mitigates", "Hazard"], ["Decision", "answers", "Requirement"], ["Decision", "shapes", "Design"], ["Design", "satisfies", "Requirement"], ["Design", "exposes", "Interface"],
+    ["Code", "implements", "Design"], ["Code", "conforms to", "Interface"], ["Test", "verifies", "Requirement"], ["Test", "exercises", "Code"], ["Test", "checks", "Interface"], ["Test", "covers", "Hazard"], ["Result", "comes from", "Test"],
+    ["Evidence", "collects", "Result"], ["Evidence", "proves", "Requirement"], ["Review", "approves", "Requirement"], ["Review", "approves", "Decision"], ["Review", "accepts", "Evidence"], ["Release", "ships", "Code"], ["Release", "carries", "Evidence"], ["Change", "affects", "Requirement"], ["Change", "reruns", "Test"]];
+  const kt = (g, x, y, str, cls = "k-lab", a = "start") => { const e = mk("text", {class: cls, x, y, "text-anchor": a}, str); g.append(e); return e; };
+
+  const mapB = $("mapB");                                    /* B · still picture of the 3D graph, used until the live one starts */
+  if (mapB) {
+    kt(mapB, 2, 16, "Ontology-based agentic engineering", "k-title");
+    const pos = {}; KINDS.forEach(([id], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / KINDS.length; pos[id] = [360 + Math.cos(a) * 240, 232 + Math.sin(a) * 158]; });
+    RELS.forEach(([a, , b]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b], d = Math.hypot(x2 - x1, y2 - y1); mapB.append(mk("line", {class: "k-link", x1, y1, x2: x2 - (x2 - x1) * 12 / d, y2: y2 - (y2 - y1) * 12 / d, "marker-end": "url(#arK)"})); });
+    KINDS.forEach(([id, grp]) => { const [x, y] = pos[id], right = x > 380, left = x < 340; mapB.append(mk("circle", {cx: x, cy: y, r: 8, fill: GROUP[grp]})); kt(mapB, x + (right ? 14 : left ? -14 : 0), y + (right || left ? 4 : y < 232 ? -14 : 22), id, "k-lab", right ? "start" : left ? "end" : "middle"); });
+  }
+
+  /* the live 3D graph: loaded when its layer comes up, and drawn at screen size so clicks land where they look */
+  const g3wrap = $("g3wrap"), g3 = $("g3"), g3lab = $("g3lab"), g3cap = $("g3cap");
+  const N3 = KINDS.map(([id, grp, text]) => ({id, grp, text, deg: 0})), byK = Object.fromEntries(N3.map(n => [n.id, n]));
+  const L3 = RELS.map(([a, rel, b]) => { byK[a].deg++; byK[b].deg++; return {source: a, target: b, rel}; });
+  let graph3 = null, starting3 = false, sel3 = null, loop3on = false;
+  const idOf = e => typeof e === "object" ? e.id : e;
+  const hot3 = l => !!sel3 && (idOf(l.source) === sel3.id || idOf(l.target) === sel3.id);
+  const near3 = n => !sel3 || n === sel3 || L3.some(l => hot3(l) && (idOf(l.source) === n.id || idOf(l.target) === n.id));
+  const fade3 = (hex, a) => `rgba(${[1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(",")},${a})`;
+  const labN = new Map(), labL = new Map();
+  function cap3() {
+    g3cap.textContent = "";
+    const b = document.createElement("b"), sp = document.createElement("span"); g3cap.append(b, sp);
+    if (!sel3) { b.textContent = "Thirteen kinds of record"; sp.textContent = "Each sphere is a kind of record kept for your system. Each arrow is a link that gets checked."; return; }
+    b.textContent = sel3.id; sp.textContent = sel3.text;
+    L3.filter(hot3).slice(0, 6).forEach(l => { const i = document.createElement("i"); i.textContent = `${idOf(l.source)} ${l.rel} ${idOf(l.target)}`; g3cap.append(i); });
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "Show all"; x.addEventListener("click", e => { e.stopPropagation(); pick3(null); }); g3cap.append(x);
+  }
+  function pick3(n) {
+    sel3 = n && n !== sel3 ? n : null; cap3();     // clicking the chosen sphere again, a line, or empty space clears the choice
+    graph3.nodeColor(graph3.nodeColor()).linkColor(graph3.linkColor()).linkWidth(graph3.linkWidth()).linkDirectionalParticles(graph3.linkDirectionalParticles());
+  }
+  function size3() { g3.style.width = (800 * S).toFixed(1) + "px"; g3.style.height = (560 * S).toFixed(1) + "px"; g3.style.transform = `scale(${(1 / S).toFixed(5)})`; if (graph3) graph3.width(g3.clientWidth).height(g3.clientHeight); }
+  function frame3() {
+    if (!graph3 || !loop3on) { loop3on = false; return; }
+    const W = g3.clientWidth, H = g3.clientHeight;
+    labN.forEach((el, n) => { if (n.x === undefined) return; const p = graph3.graph2ScreenCoords(n.x, n.y, n.z), out = p.x < -60 || p.x > W + 60 || p.y < -20 || p.y > H + 20; el.hidden = out; if (out) return; el.style.transform = `translate(${p.x.toFixed(1)}px, ${(p.y + 9).toFixed(1)}px) translateX(-50%)`; el.style.opacity = near3(n) ? 1 : .15; el.classList.toggle("sel", n === sel3); });
+    labL.forEach((el, l) => { const a = l.source, b = l.target; if (!hot3(l) || typeof a !== "object" || a.x === undefined) { el.hidden = true; return; } const t = a === sel3 ? .6 : .4, p = graph3.graph2ScreenCoords(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t); el.hidden = false; el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`; });
+    requestAnimationFrame(frame3);
+  }
+  function build3() {
+    if (!window.ForceGraph3D || graph3) return;
+    g3wrap.hidden = false; size3();
+    graph3 = new ForceGraph3D($("g3canvas"), {controlType: "orbit"});
+    graph3.width(g3.clientWidth).height(g3.clientHeight).backgroundColor("#080b16").showNavInfo(false)
+      .nodeId("id").nodeRelSize(3.4).nodeResolution(18).nodeOpacity(.96).nodeVal(n => 1 + n.deg * .5)
+      .nodeColor(n => near3(n) ? GROUP[n.grp] : fade3(GROUP[n.grp], .14)).nodeLabel(() => "")
+      .linkColor(l => hot3(l) ? "#ffd166" : sel3 ? "rgba(91,106,160,.25)" : "#5b6aa0").linkOpacity(.7).linkWidth(l => hot3(l) ? 1.1 : 0)
+      .linkDirectionalArrowLength(3.4).linkDirectionalArrowRelPos(1)
+      .linkDirectionalParticles(l => hot3(l) ? 2 : 0).linkDirectionalParticleWidth(1.8).linkDirectionalParticleColor(() => "#ffd166")
+      .enableNodeDrag(false).linkHoverPrecision(0)
+      .onNodeClick(n => pick3(n)).onLinkClick(() => pick3(null)).onBackgroundClick(() => pick3(null))
+      .onNodeHover(n => { g3.style.cursor = n ? "pointer" : "grab"; })
+      .warmupTicks(260).cooldownTicks(0).onEngineStop(() => setTimeout(() => graph3.zoomToFit(0, 64), 80))    // the layout settles before the first frame, so nothing drifts or re-zooms later
+      .graphData({nodes: N3, links: L3});
+    graph3.d3Force("charge").strength(-140); graph3.d3Force("link").distance(46);
+    graph3.cameraPosition({x: 0, y: 0, z: 330});
+    const c = graph3.controls(); c.enableZoom = false; c.autoRotate = true; c.autoRotateSpeed = .7;
+    g3.addEventListener("pointerdown", () => { c.autoRotate = false; }, {passive: true});
+    N3.forEach(n => { const e = document.createElement("span"); e.textContent = n.id; g3lab.append(e); labN.set(n, e); });
+    L3.forEach(l => { const e = document.createElement("span"); e.className = "e"; e.textContent = l.rel; e.hidden = true; g3lab.append(e); labL.set(l, e); });
+    cap3(); sync3();
+  }
+  function start3() {
+    if (graph3 || starting3) return; starting3 = true;
+    const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/3d-force-graph@1.80.1/dist/3d-force-graph.min.js"; sc.async = true;
+    sc.onload = () => { try { build3(); } catch (e) { g3wrap.hidden = true; } starting3 = false; };
+    sc.onerror = () => { starting3 = false; };
+    document.head.append(sc);
+  }
+  /* the live graph only shows and only runs while its layer is on screen */
+  function sync3() {
+    const want = on;
+    if (want && current >= 3 && !graph3) start3();
+    if (!graph3) { g3wrap.hidden = true; return; }
+    g3wrap.hidden = !want;
+    if (want && current === 4) { graph3.resumeAnimation(); if (!loop3on) { loop3on = true; requestAnimationFrame(frame3); } }
+    else { graph3.pauseAnimation(); loop3on = false; }
+  }
+
+  /* ---------- the scene: one pinned screen. The box opens, then each layer rises out of the stack and faces you. ---------- */
+  const root = document.documentElement, stage = $("stage"), pin = $("pin"), rigWrap = $("rigWrap");
+  const beats = [...pin.querySelectorAll(".beat")], copies = beats.map(b => b.querySelector(".copy"));
+  const lid = $("lid"), wallL = $("wallL"), wallB = $("wallB"), base = $("base"), glow = $("glow"), dots = $("dots"), cue = pin.querySelector(".cue");
+  const plates = [...rigWrap.querySelectorAll(".plate")].sort((a, b) => a.dataset.k - b.dataset.k);   // 0 = your product (bottom) ... 3 = your window (top)
+  const stepBtns = [...document.querySelectorAll("#steps button")], openBtns = [...document.querySelectorAll("#dock button")];
+  const mq = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+  const H = 200, G0 = 46, G1 = 150, K = Math.sin(58 * Math.PI / 180), HOLD = .3, SEG = 1.2, FOOT = 1000, TALL = 494, LAST = beats.length - 1;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = p => p * p * (3 - 2 * p), lerp = (a, b, f) => a + (b - a) * f;
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, f) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], f))).join(",")})`;
+  const GROUND = ["#080b16", "#f2f3f6", "#ffffff", "#e4e9f7", "#080b16", "#2447e6"].map(rgb), LIGHT0 = rgb("#e4e7ee");
+  let on = false, seg = 0, ticking = false, current = -1, opening = "dark";
+  let s = .5, S = 1, sCorner = .3, cornerX = 0, cornerY = 0, faceY = 0;      // sizes and places, measured from the middle of the stack's home
+  try { const o = localStorage.getItem("applejack/home-open"); if (o === "light" || o === "dark") opening = o; } catch (e) {}
+
+  /* each layer section gets a plain copy of its card, shown when the scene is not pinned */
+  plates.forEach((pl, k) => {
+    pl.style.zIndex = 10 + k;
+    const inn = pl.querySelector(".plate-in");
+    [pl.querySelector(".browser"), inn && inn.firstElementChild].forEach((src, n) => {
+      if (!src) return;
+      const v = src.cloneNode(true); v.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+      const w = document.createElement("div"); w.className = "flow-vis" + (n ? "" : " fb"); w.setAttribute("aria-hidden", "true"); w.append(v);
+      beats[LAST - k].querySelector(".visual").append(w);
+    });
+  });
+  wallL.style.zIndex = 20; wallB.style.zIndex = 21; lid.style.zIndex = 22;
+  const tabs = plates.map(pl => pl.querySelector(".plate-tab"));
+  function fitPlates() { plates.forEach(pl => { const inn = pl.querySelector(".plate-in"); if (!inn) return; inn.style.setProperty("--fit", 1); const h = inn.offsetHeight; if (h) inn.style.setProperty("--fit", Math.min(1, 440 / h).toFixed(3)); }); }
+
+  const ISO = "rotateX(58deg) rotateZ(-38deg)";
+  const at = (x, y, sc) => `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+  function drawRig(t) {
+    const vw = pin.clientWidth, vh = pin.clientHeight;
+    const p1 = clamp((t - HOLD) / (1 - HOLD), 0, 1), lidP = clamp(p1 / .62, 0, 1), l = ease(lidP), spread = ease(clamp((p1 - .22) / .78, 0, 1));
+    const gap = lerp(G0, G1, spread), zExt = lerp(H, 3 * gap, spread), shown = on ? clamp(p1 * 8, 0, 1) : 1;
+    /* q: how far a card has risen to face you. g: how far it has lifted away. The last card stays. */
+    const st = plates.map((pl, k) => { const u = t - (LAST - k); return {q: ease(clamp((u + .62) / .42, 0, 1)), g: k === 0 ? 0 : ease(clamp((u - .22) / .4, 0, 1))}; });
+    const present = Math.max(0, ...st.map(a => a.q * (1 - a.g)));
+    const sS = lerp(s, sCorner, present), Xs = lerp(0, cornerX, present), Ys = lerp(K * s * zExt / 2, cornerY, present), home = at(Xs, Ys, sS) + " " + ISO;
+    base.style.transform = home; base.style.opacity = (1 - present * .6).toFixed(3);
+    plates.forEach((pl, k) => {
+      const {q, g} = st[k], sc = lerp(sS, S, q) * (1 - .1 * g);
+      const X = lerp(Xs, 0, q) - g * .66 * vw, Y = lerp(Ys, faceY, q) - g * .98 * vh, z = k * gap * (1 - q) * sS / sc + 1;
+      pl.style.transform = `${at(X, Y, sc)} rotateX(${(58 * (1 - q)).toFixed(2)}deg) rotateZ(${(-38 * (1 - q) - 10 * g).toFixed(2)}deg) translateZ(${z.toFixed(1)}px)`;
+      if (tabs[k]) tabs[k].style.opacity = (1 - q).toFixed(3);
+      const o = shown * (1 - Math.pow(g, 1.7)); pl.style.opacity = o.toFixed(3); pl.style.visibility = o ? "visible" : "hidden";
+    });
+    lid.style.transform = `${home} translate3d(${(-l * 380).toFixed(1)}px, ${(-l * 520).toFixed(1)}px, ${(H + l * 520).toFixed(1)}px) rotateZ(${(-l * 10).toFixed(2)}deg)`;
+    lid.style.opacity = (1 - Math.pow(lidP, 1.7)).toFixed(3); lid.style.visibility = lidP >= 1 ? "hidden" : "visible";
+    const w = 1 - clamp((lidP - .08) / .5, 0, 1);
+    wallB.style.transform = `${home} translate3d(-400px, 280px, 0) rotateX(90deg)`;
+    wallL.style.transform = `${home} translate3d(-400px, -280px, 0) rotateY(90deg) translateX(${-H}px)`;
+    [wallL, wallB].forEach(e => { e.style.opacity = w.toFixed(3); e.style.visibility = w ? "visible" : "hidden"; });
+    return p1;
+  }
+  function setCurrent(i) { if (i === current) return; current = i; stepBtns.forEach(b => b.setAttribute("aria-current", String(+b.dataset.i === i))); beats.forEach((b, k) => { b.style.zIndex = k === i ? 2 : 1; b.style.pointerEvents = "none"; copies[k].style.pointerEvents = k === i ? "auto" : "none"; }); sync3(); }
+
+  function draw(t) {
+    const p1 = drawRig(t), i0 = Math.min(LAST - 1, Math.floor(t)), from = i0 === 0 && opening === "light" ? LIGHT0 : GROUND[i0];
+    pin.style.background = mix(from, GROUND[i0 + 1], ease(clamp((t - i0 - .3) / .4, 0, 1)));
+    const a = clamp(p1 / .75, 0, 1);
+    glow.style.opacity = (4 * a * (1 - a) * (opening === "light" ? .7 : 1)).toFixed(3);
+    glow.style.transform = `translate(-50%, -50%) scale(${(.2 + a * 1.3).toFixed(3)})`;
+    copies.forEach((c, k) => {
+      const d = k - t, o = clamp(1 - Math.abs(d) * 2.3, 0, 1);
+      c.style.opacity = o.toFixed(3); c.style.transform = `translate3d(0, ${(d * 62).toFixed(2)}vh, 0)`; c.style.visibility = o ? "visible" : "hidden";
+    });
+    dots.style.opacity = clamp(1 - Math.abs(1 - t) * 2.3, 0, 1).toFixed(3);
+    cue.style.opacity = clamp(1 - t * 2.3, 0, 1).toFixed(3);
+    setCurrent(Math.round(t));
+  }
+  function update() { ticking = false; if (on) draw(clamp(-stage.getBoundingClientRect().top, 0, seg * LAST) / seg); }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  function setup() {
+    on = mq.matches; root.classList.toggle("pinned", on); root.dataset.open = opening;
+    openBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.o === opening)));
+    [...copies, cue, glow, dots, pin, rigWrap, ...beats].forEach(e => { e.style.cssText = ""; });
+    current = -1; fitPlates();
+    if (on) {
+      const vw = pin.clientWidth, vh = pin.clientHeight, pr = pin.getBoundingClientRect(), rr = rigWrap.getBoundingClientRect();
+      const ox = rr.left - pr.left + rr.width / 2, oy = rr.top - pr.top + rr.height / 2;
+      seg = vh * SEG;
+      s = Math.min(rr.width / FOOT, vh * .64 / (TALL + K * 3 * G1), .9);
+      S = Math.min(rr.width / 800, vh * .72 / 560, 1.15); faceY = vh * .53 - oy;
+      sCorner = Math.min(vw * .27, 350) / 800 * .7; cornerX = vw * .88 - ox; cornerY = vh * .83 - oy;
+      stage.style.height = (seg * LAST + vh * 1.3) + "px";
+      size3(); update();
+    } else {
+      stage.style.height = "";
+      s = Math.min(rigWrap.clientWidth / FOOT, .8);
+      rigWrap.style.height = Math.round((TALL + K * 3 * G1) * s + 48) + "px";
+      drawRig(1); sync3();
+      document.querySelectorAll(".flow-vis.fb").forEach(f => f.style.setProperty("--bs", (f.parentElement.clientWidth / 800).toFixed(4)));
+    }
+  }
+  function goTo(i) {
+    if (on) window.scrollTo({top: stage.getBoundingClientRect().top + window.scrollY + seg * i, behavior: "smooth"});
+    else beats[i].scrollIntoView({behavior: "smooth", block: "start"});
+  }
+  window.addEventListener("scroll", () => { if (on) request(); }, {passive: true});
+  window.addEventListener("resize", setup);
+  if (mq.addEventListener) mq.addEventListener("change", setup);
+  stepBtns.forEach(b => b.addEventListener("click", () => goTo(+b.dataset.i)));
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); goTo(+b.dataset.go); }));
+  $("openBtn").addEventListener("click", () => goTo(1));
+  openBtns.forEach(b => b.addEventListener("click", () => { opening = b.dataset.o; try { localStorage.setItem("applejack/home-open", opening); } catch (e) {} setup(); }));
+  setup();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
+})();
+</script>
+
+</body></html>
